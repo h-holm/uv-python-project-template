@@ -65,14 +65,14 @@ repos:
 
   # Ensure the `uv.lock` file is in sync with the `pyproject.toml` config.
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.10
+    rev: 0.13.12
     hooks:
       - id: uv-lock
         priority: 0
 
   # Ensure that `ruff` and `ty` versions here in the `prek` hooks align with the `uv.lock` file.
   - repo: https://github.com/tsvikas/sync-with-uv
-    rev: v0.6.0
+    rev: v0.7.0
     hooks:
       - id: sync-with-uv
         priority: 1
@@ -90,7 +90,7 @@ repos:
 
   - repo: https://github.com/astral-sh/ty-pre-commit
     # ty version.
-    rev: v0.0.111
+    rev: v1.1.0
     hooks:
       - id: ty
         priority: 1
