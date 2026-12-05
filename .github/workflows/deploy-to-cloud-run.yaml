@@ -6,7 +6,7 @@ on:
   workflow_call:
     inputs:
       VERSION:
-        description: "The new version to deploy and release"
+        description: 'The new version to deploy and release'
         type: string
         required: true
 
@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       VERSION:
-        description: "The already-released version to redeploy (e.g., 0.5.2)"
+        description: 'The already-released version to redeploy (e.g., 0.5.2)'
         type: string
         required: true
 
@@ -37,10 +37,10 @@ jobs:
       is-latest-version: ${{ steps.check-version.outputs.is-latest-version }}
 
     env:
-      ARTIFACT_REGISTRY_HOSTNAME: "${{ secrets.GCP_LOCATION }}-docker.pkg.dev"
-      ARTIFACT_REGISTRY_URL: "${{ secrets.GCP_PROJECT_ID }}/${{ secrets.GCP_ARTIFACT_REGISTRY_NAME }}"
-      CICD_SERVICE_ACCOUNT_EMAIL: "${{ vars.GCP_CICD_SERVICE_ACCOUNT_NAME }}@${{ secrets.GCP_PROJECT_ID }}.iam.gserviceaccount.com"
-      RUNTIME_SERVICE_ACCOUNT_EMAIL: "${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT_NAME }}@${{ secrets.GCP_PROJECT_ID }}.iam.gserviceaccount.com"
+      ARTIFACT_REGISTRY_HOSTNAME: '${{ secrets.GCP_LOCATION }}-docker.pkg.dev'
+      ARTIFACT_REGISTRY_URL: '${{ secrets.GCP_PROJECT_ID }}/${{ secrets.GCP_ARTIFACT_REGISTRY_NAME }}'
+      CICD_SERVICE_ACCOUNT_EMAIL: '${{ vars.GCP_CICD_SERVICE_ACCOUNT_NAME }}@${{ secrets.GCP_PROJECT_ID }}.iam.gserviceaccount.com'
+      RUNTIME_SERVICE_ACCOUNT_EMAIL: '${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT_NAME }}@${{ secrets.GCP_PROJECT_ID }}.iam.gserviceaccount.com'
       # Use a shorter variable name as this is referenced multiple times.
       REPO_NAME: ${{ github.event.repository.name }}
       VERSION: ${{ inputs.VERSION }}
