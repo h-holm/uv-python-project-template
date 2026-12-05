@@ -4,14 +4,14 @@ on:
   workflow_call:
     inputs:
       GITHUB_ENVIRONMENT:
-        description: "The GitHub environment to use"
+        description: 'The GitHub environment to use'
         type: string
         required: true
       VERSION:
-        description: "The released version (if any) to tag the image with"
+        description: 'The released version (if any) to tag the image with'
         type: string
         required: false
-        default: ""
+        default: ''
 
 defaults:
   run:
@@ -26,9 +26,9 @@ jobs:
     runs-on: ubuntu-latest
     environment: ${{ inputs.GITHUB_ENVIRONMENT }}
     env:
-      ARTIFACT_REGISTRY_HOSTNAME: "${{ secrets.GCP_LOCATION }}-docker.pkg.dev"
-      ARTIFACT_REGISTRY_URL: "${{ secrets.GCP_PROJECT_ID }}/${{ secrets.GCP_ARTIFACT_REGISTRY_NAME }}"
-      CICD_SERVICE_ACCOUNT_EMAIL: "${{ vars.GCP_CICD_SERVICE_ACCOUNT_NAME }}@${{ secrets.GCP_PROJECT_ID }}.iam.gserviceaccount.com"
+      ARTIFACT_REGISTRY_HOSTNAME: '${{ secrets.GCP_LOCATION }}-docker.pkg.dev'
+      ARTIFACT_REGISTRY_URL: '${{ secrets.GCP_PROJECT_ID }}/${{ secrets.GCP_ARTIFACT_REGISTRY_NAME }}'
+      CICD_SERVICE_ACCOUNT_EMAIL: '${{ vars.GCP_CICD_SERVICE_ACCOUNT_NAME }}@${{ secrets.GCP_PROJECT_ID }}.iam.gserviceaccount.com'
       REPO_NAME: ${{ github.event.repository.name }}
 
     # The "Authenticate to Google Cloud" step requires these permissions to read and pass tokens.

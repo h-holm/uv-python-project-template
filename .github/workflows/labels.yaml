@@ -3,9 +3,9 @@ name: Update Repository Labels
 on:
   push:
     branches:
-    - main
+      - main
     paths:
-    - '.github/workflows/labels.yaml'
+      - '.github/workflows/labels.yaml'
 
 jobs:
   create-labels:
@@ -21,32 +21,32 @@ jobs:
           {"name": "docker", "color": "5023bd", "description": "Anything related to container images"}
         ]
     steps:
-    - uses: actions/github-script@v9
-      with:
-        script: |
-          const labels = JSON.parse(process.env.LABELS_JSON);
-          for (const label of labels) {
-            try {
-              await github.rest.issues.createLabel({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                name: label.name,
-                description: label.description || '',
-                color: label.color
-              });
-              console.log(`Created label '${label.name}'.`);
-            } catch (error) {
-              if (error.status === 422) {
-                await github.rest.issues.updateLabel({
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const labels = JSON.parse(process.env.LABELS_JSON);
+            for (const label of labels) {
+              try {
+                await github.rest.issues.createLabel({
                   owner: context.repo.owner,
                   repo: context.repo.repo,
                   name: label.name,
                   description: label.description || '',
                   color: label.color
                 });
-                console.log(`Updated label '${label.name}'.`);
-              } else {
-                core.setFailed(`Error managing label '${label.name}': ${error}`);
+                console.log(`Created label '${label.name}'.`);
+              } catch (error) {
+                if (error.status === 422) {
+                  await github.rest.issues.updateLabel({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    name: label.name,
+                    description: label.description || '',
+                    color: label.color
+                  });
+                  console.log(`Updated label '${label.name}'.`);
+                } else {
+                  core.setFailed(`Error managing label '${label.name}': ${error}`);
+                }
               }
             }
-          }

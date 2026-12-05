@@ -95,10 +95,10 @@ jobs:
     # Target the "prd" GitHub environment for pushes to `main`, and "stg" for PRs.
     environment: ${{ github.ref == 'refs/heads/main' && 'prd' || 'stg' }}
     env:
-      ARTIFACT_REGISTRY_HOSTNAME: "${{ secrets.GCP_LOCATION }}-docker.pkg.dev"
-      ARTIFACT_REGISTRY_URL: "${{ secrets.GCP_PROJECT_ID }}/${{ secrets.GCP_ARTIFACT_REGISTRY_NAME }}"
-      CICD_SERVICE_ACCOUNT_EMAIL: "${{ vars.GCP_CICD_SERVICE_ACCOUNT_NAME }}@${{ secrets.GCP_PROJECT_ID }}.iam.gserviceaccount.com"
-      RUNTIME_SERVICE_ACCOUNT_EMAIL: "${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT_NAME }}@${{ secrets.GCP_PROJECT_ID }}.iam.gserviceaccount.com"
+      ARTIFACT_REGISTRY_HOSTNAME: '${{ secrets.GCP_LOCATION }}-docker.pkg.dev'
+      ARTIFACT_REGISTRY_URL: '${{ secrets.GCP_PROJECT_ID }}/${{ secrets.GCP_ARTIFACT_REGISTRY_NAME }}'
+      CICD_SERVICE_ACCOUNT_EMAIL: '${{ vars.GCP_CICD_SERVICE_ACCOUNT_NAME }}@${{ secrets.GCP_PROJECT_ID }}.iam.gserviceaccount.com'
+      RUNTIME_SERVICE_ACCOUNT_EMAIL: '${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT_NAME }}@${{ secrets.GCP_PROJECT_ID }}.iam.gserviceaccount.com'
 
     # The `gcp-auth` step requires these permissions to read and pass tokens.
     permissions:

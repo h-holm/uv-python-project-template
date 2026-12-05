@@ -50,6 +50,14 @@ repos:
       - id: check-json5
         priority: 0
 
+  # Enforce the YAML quote style configured in `.yamllint.yaml`.
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.38.0
+    hooks:
+      - id: yamllint
+        args: [--strict]
+        priority: 0
+
   # The `actionlint` hook verifies correct syntax in GitHub Actions workflows.
   - repo: https://github.com/rhysd/actionlint
     rev: v1.7.12

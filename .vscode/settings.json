@@ -9,8 +9,8 @@
         "editorconfig",
         "flake8",
         "gcloud",
-        "github",
         "git",
+        "github",
         "gitignore",
         "isort",
         "llm",
@@ -24,16 +24,33 @@
         "typer",
         "uv",
     ],
-    "editor.formatOnSave": true,
+    "[github-actions-workflow]": {
+        "editor.defaultFormatter": "redhat.vscode-yaml",
+        "editor.formatOnSave": true
+    },
     "[markdown]": {
-        "editor.defaultFormatter": "DavidAnson.vscode-markdownlint"
+        "editor.defaultFormatter": "DavidAnson.vscode-markdownlint",
+        "editor.formatOnSave": true
     },
     "[python]": {
-        "editor.defaultFormatter": "charliermarsh.ruff"
+        "editor.defaultFormatter": "charliermarsh.ruff",
+        "editor.formatOnSave": true
     },
     "[toml]": {
-        "editor.defaultFormatter": "tamasfe.even-better-toml"
+        "editor.defaultFormatter": "tamasfe.even-better-toml",
+        "editor.formatOnSave": true
+    },
+    "[yaml]": {
+        "editor.defaultFormatter": "redhat.vscode-yaml",
+        "editor.formatOnSave": true
     },
     "evenBetterToml.formatter.arrayAutoCollapse": false,
+    "markdownlint.configFile": "pyproject.toml",
+    "markdownlint.configPointer": "/tool/markdownlint-cli2",
     "python.languageServer": "None",
+    "ruff.interpreter": [
+        "${workspaceFolder}/.venv"
+    ],
+    "yaml.format.printWidth": 120,
+    "yaml.format.singleQuote": true,
 }

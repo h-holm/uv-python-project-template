@@ -1,0 +1,8 @@
+# Only enforce the YAML quote style, so that contributors commit the same style regardless of editor. In VS Code, the
+# workspace settings format YAML files to match on save (see `.vscode/settings.json`).
+rules:
+  quoted-strings:
+    quote-type: single
+    required: false
+    # Allow double quotes around strings that contain single quotes, e.g., `"it's"`.
+    allow-quoted-quotes: true
