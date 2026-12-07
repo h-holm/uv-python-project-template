@@ -22,7 +22,7 @@
         "semver",
         "ty",
         "typer",
-        "uv",
+        "uv"
     ],
     "[github-actions-workflow]": {
         "editor.defaultFormatter": "redhat.vscode-yaml",
@@ -34,7 +34,11 @@
     },
     "[python]": {
         "editor.defaultFormatter": "charliermarsh.ruff",
-        "editor.formatOnSave": true
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.fixAll.ruff": "explicit",
+            "source.organizeImports.ruff": "explicit"
+        }
     },
     "[toml]": {
         "editor.defaultFormatter": "tamasfe.even-better-toml",
@@ -47,10 +51,9 @@
     "evenBetterToml.formatter.arrayAutoCollapse": false,
     "markdownlint.configFile": "pyproject.toml",
     "markdownlint.configPointer": "/tool/markdownlint-cli2",
-    "python.languageServer": "None",
     "ruff.interpreter": [
         "${workspaceFolder}/.venv"
     ],
     "yaml.format.printWidth": 120,
-    "yaml.format.singleQuote": true,
+    "yaml.format.singleQuote": true
 }
