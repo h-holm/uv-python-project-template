@@ -127,11 +127,13 @@ uv lock --upgrade-package ${PACKAGE_NAME}             # Upgrade (only) the `${PA
 # Remember to commit the updated uv.lock file.
 ```
 
-[Renovate][renovate] opens one grouped PR a month that upgrades all
-dependencies: the `pyproject.toml` pins and `uv.lock`, the pre-commit hook revs,
-the GitHub Actions and the `Dockerfile` base image. To get that PR on demand,
-tick its checkbox in the "Dependency Dashboard" issue. Repos created from this
-template must install the [Renovate GitHub App][renovate-app] for this to work.
+[Renovate][renovate] opens one grouped PR a month that upgrades all direct
+dependencies — the `pyproject.toml` pins and `uv.lock`, the pre-commit hook
+revs, the GitHub Actions and the `Dockerfile` base image — plus a monthly lock
+file maintenance PR to refresh transitive dependencies in `uv.lock`. To get a
+PR on demand, tick its checkbox in the "Dependency Dashboard" issue. Repos
+created from this template must install the [Renovate GitHub App][renovate-app]
+for this to work.
 
 ### Releasing a New Version
 
