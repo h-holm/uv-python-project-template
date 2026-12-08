@@ -9,6 +9,10 @@
   minimumReleaseAge: '7 days', // Same as the previous Dependabot cooldown.
   rebaseWhen: 'conflicted', // Fewer force-push notifications.
   labels: ['dependencies'],
+  lockFileMaintenance: {
+    enabled: true, // Refresh transitive dependencies in `uv.lock`.
+    extends: ['schedule:monthly'], // Override the weekly default to match the rest of the config.
+  },
   packageRules: [
     {
       // v0.24.0 and v0.24.1 ignore the MD013 `code_block_line_length` setting.
