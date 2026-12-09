@@ -51,6 +51,7 @@
     "evenBetterToml.formatter.arrayAutoCollapse": false,
     "markdownlint.configFile": "pyproject.toml",
     "markdownlint.configPointer": "/tool/markdownlint-cli2",
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
     "ruff.interpreter": [
         "${workspaceFolder}/.venv"
     ],
