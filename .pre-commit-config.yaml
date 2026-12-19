@@ -68,12 +68,12 @@ repos:
           # `actionlint` offers a feature which extracts shell scripts in GitHub Actions `run:` steps and checks them
           # with `shellcheck`. This is arguably the most useful feature of `actionlint`, but the feature only works if
           # `shellcheck` is installed.
-          - 'github.com/wasilibs/go-shellcheck/cmd/shellcheck@v0.11.1'
+          - 'github.com/wasilibs/go-shellcheck/cmd/shellcheck@v0.12.0'
         priority: 0
 
   # Ensure the `uv.lock` file is in sync with the `pyproject.toml` config.
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.12
+    rev: 0.13.15
     hooks:
       - id: uv-lock
         priority: 0
@@ -86,7 +86,7 @@ repos:
         priority: 1
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.7
     hooks:
       - id: ruff-check
         types_or: [python, pyi, jupyter]
@@ -98,7 +98,7 @@ repos:
 
   - repo: https://github.com/astral-sh/ty-pre-commit
     # ty version.
-    rev: v1.1.0
+    rev: v1.4.0
     hooks:
       - id: ty
         priority: 1
